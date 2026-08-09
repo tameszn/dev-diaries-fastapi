@@ -1,5 +1,26 @@
-from pydantic import BaseModel,ConfigDict,Field
+from pydantic import BaseModel,ConfigDict,EmailStr,Field
+from datetime import datetime
 
+
+
+
+class UserBase(BaseModel):
+    username: str = Field(min_Length=1,max_length=50)  #setting constraints 
+    email: EmailStr = Field(max_length=70)
+
+
+
+
+class UserCreate(UserBase):
+    pass
+
+
+
+class UserResponse(UserBase):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    image_path: str
+    image_file: str | None
 
 
 class PostBase (BaseModel):
@@ -10,12 +31,14 @@ class PostBase (BaseModel):
 
 
 class PostCreate(PostBase):
-    pass
+    user_id: int
 
 
 class PostResponse(PostBase):
     model_config = ConfigDict(from_attributes=True)
     
     id: int 
-    date_posted: str 
+    user_id: int
+    date_posted: datetime
+    author: UserResponse
 
